@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Winter Magic for Suman 🎄</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --night: #17263b;
+        --blue: #263c56;
+        --snow: #f5f4ed;
+        --pink: #f4d5d5;
+        --red: #b83b43;
+        --gold: #e9c783;
+        --green: #547b69;
+        --ink: #293747;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: "DM Sans", sans-serif;
+        color: var(--snow);
+        background: var(--night);
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      #world {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 50% 105%, #64758b 0%, transparent 48%),
+          radial-gradient(ellipse at 12% 20%, #354c6a 0%, transparent 42%),
+          linear-gradient(145deg, #18283e, #263b55 55%, #19283d);
+      }
+      #snow,
+      #stars {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .moon {
+        position: absolute;
+        right: 12%;
+        top: 12%;
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #f7e8c7;
+        box-shadow:
+          0 0 25px #f7e8c755,
+          0 0 90px #f7e8c722;
+      }
+      .moon:after {
+        content: "";
+        position: absolute;
+        width: 68px;
+        height: 68px;
+        left: -17px;
+        top: -8px;
+        border-radius: 50%;
+        background: #1e3049;
+      }
+      .hill {
+        position: absolute;
+        bottom: -130px;
+        width: 120%;
+        height: 250px;
+        left: -10%;
+        background: #e7edf0;
+        border-radius: 50% 50% 0 0;
+        opacity: 0.12;
+      }
+      .hill.two {
+        bottom: -175px;
+        left: 35%;
+        opacity: 0.1;
+        background: #d5e1e8;
+      }
+      .glow {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        filter: blur(95px);
+        border-radius: 50%;
+        opacity: 0.16;
+        animation: glow 9s ease-in-out infinite alternate;
+      }
+      .glow.a {
+        background: #f2b6ae;
+        left: -120px;
+        bottom: 5%;
+      }
+      .glow.b {
+        background: #b7d7eb;
+        right: -120px;
+        top: 12%;
+        animation-delay: 3s;
+      }
+      @keyframes glow {
+        to {
+          transform: scale(1.3);
+          opacity: 0.25;
+        }
+      }
+
+      main {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 22px;
+      }
+      .scene {
+        position: absolute;
+        width: min(590px, 92vw);
+        max-height: 88svh;
+        overflow-y: auto;
+        text-align: center;
+        padding: 16px 12px 25px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(25px) scale(0.97);
+        transition:
+          opacity 0.8s,
+          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+          visibility 0.8s;
+        scrollbar-width: none;
+      }
+      .scene::-webkit-scrollbar {
+        display: none;
+      }
+      .scene.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+      }
+      .kicker {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 17px;
+      }
+      h1,
+      h2 {
+        font-family: "Playfair Display", serif;
+        font-weight: 500;
+        line-height: 1.08;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(48px, 11vw, 82px);
+      }
+      h2 {
+        font-size: clamp(37px, 8vw, 60px);
+      }
+      .gold {
+        color: var(--gold);
+      }
+      p {
+        color: #d1dce5;
+        font-size: 14px;
+        line-height: 1.8;
+        max-width: 390px;
+        margin: 17px auto;
+      }
+      .hand {
+        font-family: "Caveat", cursive;
+        font-size: 26px;
+        color: #f1d7a5;
+      }
+      .flower {
+        font-size: 48px;
+        display: block;
+        margin: 15px auto;
+        animation: float 4s ease-in-out infinite;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-10px) rotate(5deg);
+        }
+      }
+      .line {
+        width: 45px;
+        height: 2px;
+        background: var(--gold);
+        margin: 22px auto;
+        border-radius: 4px;
+      }
+      .action {
+        border: 1px solid #f2d99c88;
+        background: #f2d99c12;
+        color: #f3dba9;
+        padding: 13px 22px;
+        border-radius: 30px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-top: 18px;
+        transition: 0.3s;
+      }
+      .action:hover {
+        background: #f2d99c2c;
+        transform: translateY(-3px);
+      }
+      .action.red {
+        background: var(--red);
+        color: white;
+        border-color: #e88b87;
+      }
+      .route {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        margin: 28px auto;
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        color: #f3dba9;
+      }
+      .route-line {
+        width: 70px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        position: relative;
+      }
+      .route-line:after {
+        content: "✦";
+        position: absolute;
+        left: 50%;
+        top: -12px;
+        animation: travel 3s linear infinite;
+      }
+      @keyframes travel {
+        0% {
+          transform: translateX(-30px);
+          opacity: 0;
+        }
+        40% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(30px);
+          opacity: 0;
+        }
+      }
+
+      /* little winter village */
+      .village {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        gap: 12px;
+        margin: 25px auto 12px;
+        height: 90px;
+      }
+      .house {
+        position: relative;
+        width: 65px;
+        height: 46px;
+        background: #b9c9d3;
+        border-radius: 5px 5px 2px 2px;
+        box-shadow: inset 0 -7px #94a9b8;
+      }
+      .house:before {
+        content: "";
+        position: absolute;
+        left: -8px;
+        top: -24px;
+        border-left: 40px solid transparent;
+        border-right: 40px solid transparent;
+        border-bottom: 30px solid #a94e50;
+      }
+      .window {
+        position: absolute;
+        width: 12px;
+        height: 15px;
+        background: #ffe5a7;
+        bottom: 10px;
+        left: 12px;
+        box-shadow: 0 0 12px #ffe5a766;
+      }
+      .window.two {
+        left: 38px;
+      }
+      .tree {
+        font-size: 53px;
+        line-height: 1;
+        filter: drop-shadow(0 0 9px #b8d4b866);
+      }
+
+      /* scratch ticket */
+      .ticket {
+        position: relative;
+        max-width: 420px;
+        margin: 22px auto;
+        background: #f5e9d0;
+        color: #334253;
+        border: 3px dashed #c7a86d;
+        border-radius: 19px;
+        padding: 23px 19px;
+        box-shadow: 0 12px 30px #09121e55;
+        transform: rotate(-1deg);
+      }
+      .ticket:before,
+      .ticket:after {
+        content: "";
+        position: absolute;
+        top: 48%;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #253a54;
+      }
+      .ticket:before {
+        left: -14px;
+      }
+      .ticket:after {
+        right: -14px;
+      }
+      .ticket h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        margin: 7px;
+      }
+      .ticket small {
+        letter-spacing: 2px;
+        font-weight: 700;
+        font-size: 9px;
+        color: #8b7045;
+      }
+      .ticket p {
+        color: #665b4a;
+        font-size: 12px;
+        margin: 8px auto;
+      }
+      .scratchbox {
+        position: relative;
+        height: 105px;
+        overflow: hidden;
+        border-radius: 10px;
+        margin: 14px 0 8px;
+        background: #fff9eb;
+      }
+      .scratchanswer {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #a43841;
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+        padding: 8px;
+      }
+      #scratch {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      .scratch-hint {
+        font-size: 10px !important;
+        color: #8c7046 !important;
+      }
+
+      /* gifts */
+      .gifts {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 28px auto 20px;
+      }
+      .gift {
+        border: 1px solid #ffffff30;
+        background: #ffffff0c;
+        border-radius: 16px;
+        padding: 15px 10px;
+        width: 105px;
+        color: white;
+        transition: 0.3s;
+      }
+      .gift:hover {
+        transform: translateY(-7px) rotate(-2deg);
+        background: #ffffff18;
+      }
+      .gift span {
+        font-size: 34px;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .gift small {
+        font-size: 9px;
+        letter-spacing: 1px;
+        color: #d7c9ae;
+      }
+      .gift.opened {
+        background: #d8e6dd22;
+        border-color: #9ac6a5;
+      }
+      .reveal {
+        display: none;
+        max-width: 390px;
+        margin: 12px auto;
+        padding: 15px;
+        background: #ffffff12;
+        border: 1px solid #ffffff20;
+        border-radius: 13px;
+        color: #f2dfb5;
+        font-family: "Caveat", cursive;
+        font-size: 23px;
+      }
+      .reveal.show {
+        display: block;
+        animation: pop 0.5s ease;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Viren's interactive snowman */
+
+      .snowman-wrap {
+        position: relative;
+        width: 280px;
+        height: 390px;
+        margin: 25px auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+      }
+
+      .snowman {
+        position: relative;
+        width: 220px;
+        height: 290px;
+        cursor: pointer;
+        animation: snowmanIdle 3s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+
+      .snowman-head {
+        position: absolute;
+        width: 112px;
+        height: 105px;
+        left: 54px;
+        top: 5px;
+        background: #fff;
+        border-radius: 50%;
+        z-index: 3;
+        box-shadow: inset -7px -6px 0 #dceefa;
+      }
+
+      .snowman-body {
+        position: absolute;
+        width: 165px;
+        height: 165px;
+        left: 27px;
+        top: 105px;
+        background: #fff;
+        border-radius: 50%;
+        z-index: 2;
+        box-shadow: inset -10px -8px 0 #dceefa;
+      }
+
+      .eyes {
+        position: absolute;
+        top: 35px;
+        left: 32px;
+        display: flex;
+        gap: 27px;
+      }
+
+      .eyes span {
+        width: 9px;
+        height: 12px;
+        background: #24344a;
+        border-radius: 50%;
+      }
+
+      .nose {
+        position: absolute;
+        top: 51px;
+        left: 53px;
+        width: 0;
+        height: 0;
+        border-top: 8px solid transparent;
+        border-bottom: 8px solid transparent;
+        border-left: 28px solid #ff923d;
+        transform: rotate(-5deg);
+      }
+
+      .mouth {
+        position: absolute;
+        top: 72px;
+        left: 49px;
+        width: 20px;
+        height: 9px;
+        border-bottom: 3px solid #59454b;
+        border-radius: 50%;
+      }
+
+      .blush {
+        position: absolute;
+        top: 61px;
+        width: 17px;
+        height: 9px;
+        background: #ffb4b4;
+        border-radius: 50%;
+        opacity: 0.7;
+      }
+
+      .blush-left {
+        left: 15px;
+      }
+      .blush-right {
+        right: 15px;
+      }
+
+      .buttons {
+        position: absolute;
+        top: 42px;
+        left: 76px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .buttons span {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #35445c;
+        box-shadow: inset -2px -2px 0 #17283e;
+      }
+
+      /* Scarf sits at the neck, in front of the body */
+      .scarf {
+        position: absolute;
+        z-index: 5;
+        left: 37px;
+        top: 100px;
+        width: 146px;
+        height: 19px;
+        background: #e94352;
+        border-radius: 12px;
+        transform: rotate(-2deg);
+        cursor: pointer;
+        box-shadow: 0 3px 0 rgba(130, 20, 35, 0.2);
+      }
+
+      .scarf-knot {
+        position: absolute;
+        left: 103px;
+        top: 10px;
+        width: 24px;
+        height: 18px;
+        background: #e94352;
+        border-radius: 5px;
+        transform: rotate(12deg);
+      }
+
+      .scarf-tail {
+        position: absolute;
+        left: 112px;
+        top: 20px;
+        width: 17px;
+        height: 54px;
+        background: #e94352;
+        border-radius: 0 0 7px 7px;
+        transform: rotate(-8deg);
+      }
+
+      /* Arms attach to the sides of the body */
+      .snowman-arm {
+        position: absolute;
+        z-index: 1;
+        top: 145px;
+        width: 65px;
+        height: 9px;
+        background: #8b5a36;
+        border-radius: 10px;
+      }
+
+      .arm-left {
+        left: -14px;
+        transform: rotate(-28deg);
+        transform-origin: right center;
+      }
+
+      .arm-right {
+        right: -14px;
+        transform: rotate(28deg);
+        transform-origin: left center;
+      }
+
+      .snowman-arm span {
+        position: absolute;
+        right: -7px;
+        top: -5px;
+        width: 17px;
+        height: 17px;
+        background: #8b5a36;
+        border-radius: 50%;
+      }
+
+      .hand {
+        margin-top: 8px;
+        min-height: 28px;
+        color: #fff;
+        font-size: 15px;
+        text-align: center;
+        text-shadow: 0 2px 5px #253c62;
+      }
+
+      .snowman-actions {
+        margin-top: 12px;
+      }
+
+      .snowman-actions button {
+        border: 0;
+        border-radius: 25px;
+        padding: 11px 20px;
+        background: #fff;
+        color: #d9435a;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 12px #0002;
+      }
+
+      .egg-note {
+        margin-top: 12px;
+        color: #fff;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      @keyframes snowmanIdle {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        50% {
+          transform: translateY(-5px) rotate(1deg);
+        }
+      }
+
+      .snowman.happy {
+        animation: snowmanHappy 0.55s ease-in-out;
+      }
+
+      .snowman.overjoyed {
+        animation: snowmanJoy 0.7s ease-in-out;
+      }
+
+      @keyframes snowmanHappy {
+        0%,
+        100% {
+          transform: rotate(0) scale(1);
+        }
+        30% {
+          transform: rotate(-7deg) scale(1.04);
+        }
+        70% {
+          transform: rotate(7deg) scale(1.04);
+        }
+      }
+
+      @keyframes snowmanJoy {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        35% {
+          transform: translateY(-18px) scale(1.08);
+        }
+        70% {
+          transform: translateY(-5px) scale(1.04);
+        }
+      }
+
+      .snowman.happy .arm-left {
+        transform: rotate(-55deg);
+      }
+
+      .snowman.happy .arm-right {
+        transform: rotate(55deg);
+      }
+
+      /* bulldozer */
+      .machine {
+        width: 190px;
+        height: 95px;
+        margin: 22px auto 10px;
+        position: relative;
+        animation: drive 7s ease-in-out infinite;
+      }
+      @keyframes drive {
+        0%,
+        100% {
+          transform: translateX(-18px);
+        }
+        50% {
+          transform: translateX(18px);
+        }
+      }
+      .dozer-body {
+        position: absolute;
+        left: 40px;
+        top: 24px;
+        width: 105px;
+        height: 39px;
+        background: #e2ad4b;
+        border-radius: 9px 12px 4px 4px;
+        border-bottom: 7px solid #b27c32;
+      }
+      .dozer-cab {
+        position: absolute;
+        left: 65px;
+        top: 3px;
+        width: 44px;
+        height: 31px;
+        background: #f2c66b;
+        border: 5px solid #b27c32;
+        border-radius: 7px 7px 1px 1px;
+      }
+      .dozer-window {
+        position: absolute;
+        inset: 4px;
+        background: #9dbdcc;
+        border-radius: 2px;
+      }
+      .dozer-track {
+        position: absolute;
+        left: 42px;
+        bottom: 6px;
+        width: 104px;
+        height: 23px;
+        border-radius: 15px;
+        background: #34404a;
+        border: 4px solid #64727a;
+      }
+      .dozer-track:after {
+        content: "";
+        position: absolute;
+        inset: 4px;
+        border: 2px dashed #c3c9c9;
+        border-radius: 10px;
+      }
+      .dozer-blade {
+        position: absolute;
+        right: 4px;
+        top: 38px;
+        width: 32px;
+        height: 34px;
+        background: #c8d1d5;
+        clip-path: polygon(0 0, 100% 18%, 80% 100%, 0 90%);
+        border: 2px solid #7e929f;
+      }
+      .dozer-exhaust {
+        position: absolute;
+        left: 53px;
+        top: 0;
+        width: 6px;
+        height: 24px;
+        background: #8e6d42;
+      }
+      .dozer-exhaust:after {
+        content: "";
+        position: absolute;
+        top: -7px;
+        left: -4px;
+        width: 14px;
+        height: 7px;
+        background: #8e6d42;
+        border-radius: 5px;
+      }
+      .machine-caption {
+        color: #f1d8a4;
+        font-family: "Caveat", cursive;
+        font-size: 23px;
+      }
+
+      /* controls */
+      .bottom {
+        position: fixed;
+        z-index: 9;
+        bottom: 17px;
+        left: 18px;
+        right: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+      }
+      .bottom button,
+      .bottom span {
+        pointer-events: auto;
+      }
+      .music {
+        border: 1px solid #ffffff35;
+        background: #17283dcc;
+        color: #f5e8ca;
+        border-radius: 25px;
+        padding: 9px 14px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        backdrop-filter: blur(10px);
+      }
+      .page {
+        font-size: 10px;
+        letter-spacing: 2px;
+        color: #c3d0dc;
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 12px;
+        }
+        .scene {
+          width: 94vw;
+          max-height: 84svh;
+          padding: 12px 8px 25px;
+        }
+        .ticket {
+          padding: 20px 14px;
+        }
+        .gifts {
+          gap: 8px;
+        }
+        .gift {
+          width: 92px;
+          padding: 12px 5px;
+        }
+        .route {
+          font-size: 19px;
+        }
+        .route-line {
+          width: 48px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="world">
+      <div class="moon"></div>
+      <div class="glow a"></div>
+      <div class="glow b"></div>
+      <div class="hill"></div>
+      <div class="hill two"></div>
+      <canvas id="stars"></canvas>
+      <canvas id="snow"></canvas>
+    </div>
+
+    <main>
+      <section class="scene active" id="s1">
+        <div class="kicker">A tiny Christmas story · December</div>
+        <span class="flower">🌻</span>
+        <h1>Hey,<br /><span class="gold">Suman.</span></h1>
+        <div class="line"></div>
+        <p>
+          It's cold outside.<br />
+          The lights are glowing.<br />
+          And someone has a little surprise for you.
+        </p>
+        <div class="hand">Psst... it's from Viren.</div>
+        <div class="village">
+          <span class="tree">🌲</span>
+          <div class="house">
+            <i class="window"></i><i class="window two"></i>
+          </div>
+          <span class="tree">🎄</span>
+        </div>
+        <button class="action" onclick="go(2)">Come in, it's snowing →</button>
+      </section>
+
+      <section class="scene" id="s2">
+        <div class="kicker">A little journey through the snow</div>
+        <h2>From one place<br />to <span class="gold">another.</span></h2>
+        <div class="route">
+          <span>Bokaro</span>
+          <div class="route-line"></div>
+          <span>Kolkata</span>
+        </div>
+
+        <div class="machine">
+          <div class="dozer-exhaust"></div>
+          <div class="dozer-cab"><div class="dozer-window"></div></div>
+          <div class="dozer-body"></div>
+          <div class="dozer-track"></div>
+          <div class="dozer-blade"></div>
+        </div>
+        <div class="machine-caption">
+          The official Christmas snow-clearing department.
+        </div>
+        <p>
+          The roads may be long,<br />
+          but a little thought travels pretty far.
+        </p>
+        <button class="action" onclick="go(3)">
+          Your special pass awaits →
+        </button>
+      </section>
+
+      <section class="scene" id="s3">
+        <div class="kicker">Officially important business</div>
+        <h2>Your very own<br /><span class="gold">VIP pass.</span></h2>
+        <p>One little scratch. One very important discovery.</p>
+
+        <div class="ticket">
+          <small>❄ THE CHRISTMAS CLUB ❄</small>
+          <h3>SUMAN'S VIP PASS</h3>
+          <p>Admit one sunshine person to a world of little surprises.</p>
+          <div class="scratchbox">
+            <div class="scratchanswer">✨ VIR​EN'S<br />FAVOURITE HUMAN ✨</div>
+            <canvas id="scratch"></canvas>
+          </div>
+          <small class="scratch-hint"
+            >RUB THE SILVER SNOW TO REVEAL YOUR TITLE</small
+          >
+        </div>
+        <div class="hand" id="scratchStatus">
+          Go on, give it a little scratch! ☃️
+        </div>
+        <button class="action" onclick="go(4)">
+          Open the little presents →
+        </button>
+      </section>
+
+      <section class="scene" id="s4">
+        <div class="kicker">A few things wrapped in winter</div>
+        <h2>Three little<br /><span class="gold">somethings.</span></h2>
+        <p>Tap each one. No stealing the wrapping paper.</p>
+        <div class="gifts">
+          <button class="gift" onclick="gift(1, this)">
+            <span>🎁</span><small>A LITTLE WARMTH</small>
+          </button>
+          <button class="gift" onclick="gift(2, this)">
+            <span>⭐</span><small>A LITTLE MAGIC</small>
+          </button>
+          <button class="gift" onclick="gift(3, this)">
+            <span>💌</span><small>A LITTLE NOTE</small>
+          </button>
+        </div>
+        <div class="reveal" id="r1">
+          May you always find warmth, even on the coldest days. ❤️
+        </div>
+        <div class="reveal" id="r2">
+          May life surprise you with the loveliest little things. ✨
+        </div>
+        <div class="reveal" id="r3">
+          Some people make ordinary moments feel a little more special. 🌻
+        </div>
+        <div class="hand" id="giftStatus">0 of 3 surprises opened.</div>
+        <button class="action" onclick="go(5)">One last thing... →</button>
+      </section>
+
+      <section class="scene" id="s5">
+        <div class="kicker">A secret hidden in the snow</div>
+        <h2>Wait... what's<br />that <span class="gold">red thing?</span></h2>
+        <div class="snowman-wrap">
+          <div
+            class="snowman"
+            id="snowman"
+            role="button"
+            tabindex="0"
+            onclick="snowmanHello()"
+            onkeydown="snowmanKey(event)"
+          >
+            <div class="snowman-head">
+              <div class="eyes">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="nose"></div>
+              <div class="mouth"></div>
+              <div class="blush blush-left"></div>
+              <div class="blush blush-right"></div>
+            </div>
+
+            <div class="snowman-body">
+              <div class="buttons">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="snowman-arm arm-left">
+              <span></span>
+            </div>
+            <div class="snowman-arm arm-right">
+              <span></span>
+            </div>
+
+            <div class="scarf" onclick="scarfEgg(event)">
+              <div class="scarf-knot"></div>
+              <div class="scarf-tail"></div>
+            </div>
+          </div>
+
+          <div class="hand" id="snowmanMood">
+            Hi Suman! I'm Viren's little snowman.
+          </div>
+
+          <div class="snowman-actions">
+            <button onclick="hugSnowman()">Give me a hug 🤗</button>
+          </div>
+
+          <div class="egg-note" id="eggNote"></div>
+        </div>
+
+        <div class="egg-note" id="eggNote" aria-live="polite"></div>
+
+        <p>He gets happier every time you stop by.</p>
+        <div class="egg-note" id="eggNote"></div>
+        <p>Somewhere in this little winter world, there's a secret for you.</p>
+        <button class="action" onclick="go(6)">
+          Continue the Christmas magic →
+        </button>
+      </section>
+
+      <section class="scene" id="s6">
+        <div class="kicker">The last little chapter</div>
+        <span class="flower">🕯️</span>
+        <h2>A winter full<br />of <span class="gold">wonder.</span></h2>
+        <div class="line"></div>
+        <p>
+          More laughter.<br />
+          More little adventures.<br />
+          More moments worth keeping.
+        </p>
+        <p>And maybe... a little more time together?</p>
+        <div class="hand">Merry Christmas, Suman ❤️</div>
+        <div class="hand" style="font-size: 22px">— Viren</div>
+        <button class="action red" onclick="go(1)">
+          Let's make it snow again ↻
+        </button>
+      </section>
+    </main>
+
+    <div class="bottom">
+      <span class="page" id="page">01 / 06</span>
+      <button class="music" id="music" onclick="toggleMusic()">
+        ♫ SOUND OFF
+      </button>
+    </div>
+
+    <script>
+      // Snow and stars
+      const snow = document.getElementById("snow");
+      const stars = document.getElementById("stars");
+      const sc = snow.getContext("2d");
+      const st = stars.getContext("2d");
+      let flakes = [],
+        dots = [];
+
+      function resize() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        [snow, stars].forEach((c) => {
+          c.width = innerWidth * dpr;
+          c.height = innerHeight * dpr;
+          c.style.width = innerWidth + "px";
+          c.style.height = innerHeight + "px";
+          c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+        flakes = Array.from({ length: 115 }, () => ({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          r: Math.random() * 2 + 0.4,
+          v: Math.random() * 0.7 + 0.2,
+          d: Math.random() * 0.5 - 0.25,
+          a: Math.random() * 0.55 + 0.15,
+        }));
+        dots = Array.from({ length: 80 }, () => ({
+          x: Math.random() * innerWidth,
+          y: Math.random() * innerHeight,
+          r: Math.random() * 1.3 + 0.3,
+          a: Math.random(),
+        }));
+      }
+      function draw() {
+        sc.clearRect(0, 0, innerWidth, innerHeight);
+        flakes.forEach((f) => {
+          f.y += f.v;
+          f.x += f.d + Math.sin(f.y * 0.009) * 0.12;
+          if (f.y > innerHeight) {
+            f.y = -5;
+            f.x = Math.random() * innerWidth;
+          }
+          sc.beginPath();
+          sc.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sc.fillStyle = `rgba(245,250,255,${f.a})`;
+          sc.fill();
+        });
+        st.clearRect(0, 0, innerWidth, innerHeight);
+        dots.forEach((d) => {
+          d.a += (Math.random() - 0.5) * 0.025;
+          d.a = Math.max(0.12, Math.min(0.8, d.a));
+          st.beginPath();
+          st.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          st.fillStyle = `rgba(255,226,177,${d.a})`;
+          st.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      addEventListener("resize", resize);
+      resize();
+      draw();
+
+      // Navigation
+      let current = 1;
+      function go(n) {
+        document.getElementById("s" + current).classList.remove("active");
+        current = n;
+        setTimeout(
+          () => document.getElementById("s" + n).classList.add("active"),
+          120,
+        );
+        document.getElementById("page").textContent = `0${n} / 06`;
+        if (n === 3) setupScratch();
+        if (!musicStarted) startMusic();
+      }
+
+      // Scratch card
+      let scratchReady = false;
+      function setupScratch() {
+        if (scratchReady) return;
+        const canvas = document.getElementById("scratch");
+        const ctx = canvas.getContext("2d");
+        const wrap = canvas.parentElement;
+        let drawing = false;
+        function paint() {
+          const rect = wrap.getBoundingClientRect();
+          const dpr = Math.min(devicePixelRatio || 1, 2);
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          canvas.style.width = rect.width + "px";
+          canvas.style.height = rect.height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalCompositeOperation = "source-over";
+          ctx.fillStyle = "#aeb8c0";
+          ctx.fillRect(0, 0, rect.width, rect.height);
+          ctx.fillStyle = "#e2e7e9";
+          ctx.font = "bold 13px DM Sans";
+          ctx.textAlign = "center";
+          ctx.fillText(
+            "❄  SCRATCH HERE  ❄",
+            rect.width / 2,
+            rect.height / 2 + 5,
+          );
+          ctx.globalCompositeOperation = "destination-out";
+        }
+        paint();
+        function erase(e) {
+          const r = canvas.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          ctx.beginPath();
+          ctx.arc(x, y, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        canvas.addEventListener("pointerdown", (e) => {
+          drawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          erase(e);
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (drawing) erase(e);
+        });
+        canvas.addEventListener("pointerup", () => (drawing = false));
+        canvas.addEventListener("pointercancel", () => (drawing = false));
+        scratchReady = true;
+      }
+
+      // Gift messages
+      const opened = new Set();
+      function gift(n, el) {
+        document.getElementById("r" + n).classList.add("show");
+        el.classList.add("opened");
+        el.innerHTML = "<span>✨</span><small>OPENED!</small>";
+        opened.add(n);
+        document.getElementById("giftStatus").textContent =
+          `${opened.size} of 3 surprises opened.`;
+      }
+
+      // Red scarf Easter egg
+      // Viren's interactive snowman
+      let snowmanHappiness = 0;
+
+      const snowmanMessages = [
+        "Yay! You came to see me! ☃️",
+        "You're making my winter warmer! ❤️",
+        "I think you're my favourite person! 😊",
+        "Look how happy you've made me! 🎄",
+        "Sending you the biggest snowman hug! 🤗",
+      ];
+
+      function makeSnowmanHappy(amount = 1) {
+        snowmanHappiness += amount;
+
+        const snowman = document.getElementById("snowman");
+        const mood = document.getElementById("snowmanMood");
+
+        if (!snowman || !mood) return;
+
+        snowman.classList.remove("happy", "overjoyed");
+        void snowman.offsetWidth;
+
+        snowman.classList.add(snowmanHappiness >= 3 ? "overjoyed" : "happy");
+
+        mood.textContent =
+          snowmanMessages[
+            Math.min(snowmanHappiness - 1, snowmanMessages.length - 1)
+          ];
+
+        if (snowmanHappiness >= 2 && typeof burst === "function") {
+          burst();
+        }
+      }
+
+      function snowmanHello() {
+        makeSnowmanHappy();
+      }
+
+      function snowmanKey(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          snowmanHello();
+        }
+      }
+
+      function hugSnowman() {
+        makeSnowmanHappy(2);
+      }
+
+      // Tap the snowman
+
+      function snowmanHello() {
+        makeSnowmanHappy(1);
+      }
+
+      // Keyboard interaction
+
+      function snowmanKey(event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          snowmanHello();
+        }
+      }
+
+      // Give the snowman a hug
+
+      function hugSnowman() {
+        makeSnowmanHappy(3);
+
+        document.getElementById("snowmanMood").textContent =
+          "A big warm hug! Viren's snowman is smiling so much. ❤️";
+
+        burst();
+      }
+
+      // Tiny celebration
+      function burst() {
+        const icons = ["❄", "✨", "❤️", "⭐"];
+        for (let i = 0; i < 14; i++) {
+          const el = document.createElement("span");
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.cssText = `
+        position:fixed;z-index:20;pointer-events:none;
+        left:${innerWidth / 2}px;top:${innerHeight / 2}px;
+        font-size:${12 + Math.random() * 15}px;
+        transition:transform 1s ease,opacity 1s ease;
+      `;
+          document.body.appendChild(el);
+          requestAnimationFrame(() => {
+            el.style.transform = `translate(${Math.random() * 220 - 110}px,${Math.random() * -180 - 20}px) rotate(120deg)`;
+            el.style.opacity = 0;
+          });
+          setTimeout(() => el.remove(), 1100);
+        }
+      }
+
+      // Soft synthesized winter ambience
+      let audio = null,
+        musicStarted = false,
+        musicOn = false,
+        timer = null,
+        index = 0;
+      const melody = [392, 440, 523.25, 440, 349.23, 392, 493.88, 440];
+
+      function note(freq, when, duration, volume) {
+        if (!audio || !musicOn) return;
+        const osc = audio.createOscillator();
+        const gain = audio.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.exponentialRampToValueAtTime(volume, when + 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+        osc.connect(gain);
+        gain.connect(audio.destination);
+        osc.start(when);
+        osc.stop(when + duration + 0.1);
+      }
+      function musicLoop() {
+        if (!musicOn || !audio) return;
+        const now = audio.currentTime;
+        const f = melody[index++ % melody.length];
+        note(f, now, 3.5, 0.025);
+        note(f / 2, now, 4, 0.018);
+      }
+      async function startMusic() {
+        if (!audio)
+          audio = new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") await audio.resume();
+        musicOn = true;
+        musicStarted = true;
+        musicLoop();
+        clearInterval(timer);
+        timer = setInterval(musicLoop, 3000);
+        updateMusic();
+      }
+      function stopMusic() {
+        musicOn = false;
+        clearInterval(timer);
+        updateMusic();
+      }
+      function toggleMusic() {
+        if (musicOn) stopMusic();
+        else startMusic();
+      }
+      function updateMusic() {
+        document.getElementById("music").textContent = musicOn
+          ? "♫ SOUND ON"
+          : "♫ SOUND OFF";
+      }
+    </script>
+  </body>
+</html>
